@@ -16,7 +16,7 @@ The catalogue covers **581 combinations across two volumes**, with 178 distinct 
 
 ### Compare the same compositions in different colors
 
-[Open Compare](https://peterberthelsen.github.io/still-hours/compare.html) with the three example scenes, or choose **Compare** on individual catalogue images. Choose a Wada palette, match a HEX value or use the arrows to browse. **Rotate** moves each swatch into the next role across all selected images. A three-color palette returns to its starting order after three clicks. **Copy link** saves the selection, palette and color order in a URL. **Get web kit** packages those exact variations for playback.
+[Open Compare](https://peterberthelsen.github.io/still-hours/compare.html) with the three example scenes, or choose **Compare** on individual catalogue images. Scroll the palette grid or jump a page at a time. Filter by color family, exact Wada swatch, number of colors, theme or collection. Select **All selected** to require every chosen color, or **Any selected** for alternatives. Multiple sizes include any of those sizes. **Match** ranks the remaining combinations by proximity to a HEX color. On a phone, tap **Filters** to open these controls. **Rotate** moves each swatch into the next role across all selected images. A three-color palette returns to its starting order after three clicks. **Copy link** saves the selection, filters, palette and color order in a URL. **Get web kit** packages those exact variations for playback.
 
 The nine procedural scenes keep their original composition and lighting geometry while the browser redraws the color roles. Standalone studies use a tonal mapping of their existing artwork. Downloads use the original dimensions. The browser preview uses smaller frames for speed.
 

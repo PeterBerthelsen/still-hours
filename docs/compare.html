@@ -10,6 +10,7 @@
 <script defer src="still-hours/engine.js"></script>
 <script defer src="selection.js"></script>
 <script defer src="kit.js"></script>
+<script defer src="palettes.js"></script>
 <script defer src="compare.js"></script>
 </head>
 <body>
@@ -24,19 +25,53 @@
     <button id="edit" class="pill">Choose scenes</button>
     <button id="export" class="primary">Get web kit ↓</button>
   </div>
-  <section id="picker" aria-label="Palette controls">
+  <section id="picker" class="expanded" aria-label="Palette controls">
     <div class="line choices">
+      <button id="browse" aria-controls="browser" aria-expanded="true"><span class="grid-mark" aria-hidden="true"></span><span id="browseLabel">Collapse</span></button>
       <label class="pick"><input type="color" id="match" value="#729493" aria-label="Match a color">Match</label>
       <input id="query" type="search" placeholder="Color, HEX or ID" aria-label="Search palettes">
       <button id="reset">Reset</button>
       <button id="rotate" class="primary" title="Cycle the roles of the current colors"><span aria-hidden="true">↻</span> Rotate</button>
     </div>
-    <div class="line rail">
-      <button id="previous" aria-label="Previous palette">←</button>
-      <div id="swatches" aria-label="Wada palettes"></div>
-      <button id="nextPalette" aria-label="Next palette">→</button>
+    <div id="browser">
+      <aside id="refine" aria-label="Palette filters">
+        <div class="filter-line">
+          <strong>Contains</strong>
+          <select id="rule" aria-label="Combine included colors"><option value="all">All selected</option><option value="any">Any selected</option></select>
+          <button id="exact">Exact colors</button>
+        </div>
+        <div id="families" role="group" aria-label="Color families"></div>
+        <div id="pins"></div>
+        <strong>Number of colors</strong>
+        <div id="sizes" role="group" aria-label="Number of colors"></div>
+        <div class="filter-line limits">
+          <select id="theme" aria-label="Theme"><option value="">All themes</option></select>
+          <select id="collection" aria-label="Collection"><option value="">All collections</option></select>
+        </div>
+      </aside>
+      <div id="matches">
+        <div class="filter-line results">
+          <button id="filtersToggle" aria-expanded="false" aria-controls="refine">Filters</button>
+          <span id="resultCount" role="status"></span>
+          <button id="clearFilters" hidden>Clear filters</button>
+          <select id="order" aria-label="Palette order">
+            <option value="featured">Featured</option><option value="id">Catalogue order</option>
+            <option value="light">Light first</option><option value="dark">Dark first</option>
+            <option value="few">Fewest colors</option><option value="many">Most colors</option>
+          </select>
+        </div>
+        <div class="rail">
+          <div id="swatches" role="group" aria-label="Wada palettes"></div>
+          <div id="jump">
+            <button id="pageBack" aria-label="Previous page of palettes" title="Previous page">↑</button>
+            <button id="pageForward" aria-label="Next page of palettes" title="Next page">↓</button>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="line active">
+      <button id="previous" aria-label="Previous palette" title="Previous palette">←</button>
+      <button id="nextPalette" aria-label="Next palette" title="Next palette">→</button>
       <span id="summary" aria-live="polite">Loading palettes…</span>
       <div id="roles"></div>
     </div>
@@ -44,6 +79,12 @@
   <div id="scenes" aria-label="Selected backgrounds"></div>
   <p id="empty" hidden>Choose scenes to compare them in one palette.</p>
 </main>
+<dialog id="inks" aria-labelledby="inkTitle">
+  <div class="line"><h2 id="inkTitle">Exact colors</h2><button class="close" aria-label="Close">×</button></div>
+  <input id="inkSearch" type="search" aria-label="Find a Wada color" placeholder="Search by color name or HEX">
+  <div id="inkList"></div>
+  <div class="line confirm"><button id="clearInks">Clear colors</button><button id="applyInks" class="primary">Apply</button></div>
+</dialog>
 <dialog id="chooser">
   <div class="line"><h2>Choose scenes</h2><button class="close" aria-label="Close">×</button></div>
   <div id="options"></div>

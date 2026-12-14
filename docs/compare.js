@@ -149,16 +149,15 @@ async function build() {
   if (!Number.isInteger(turn) || turn<0 || turn>=palette.colors.length) turn=0;
   const featured = ['C180','D105','S025','C005','D090','C331','S067','D135','C214','C073'];
   const ordered = [...featured.map(id=>palettes.get(id)), ...db.palettes.filter(p=>!featured.includes(p.id))];
-  let choices = ordered;
   let generation = 0;
   let packing = false;
-  let activeSwatch;
   const state = () => {
     const colors = palette.colors.slice(turn).concat(palette.colors.slice(0,turn));
     return {id:palette.id,turn,inks:colors,colors:colors.map(c=>parseInt(c.hex.slice(1),16))};
   };
   function updateLink() {
     const params = new URLSearchParams({images:[...selected].join(','),palette:palette.id,turn});
+    browser.writeFilters(params);
     history.replaceState(null,'','?'+params);
   }
   function select(p) {
@@ -166,78 +165,16 @@ async function build() {
     turn=0;
     paint();
   }
-  function band(colors) {
-    const node=create('span');
-    node.className='band';
-    for (const color of colors) {
-      const swatch=create('i');
-      swatch.style.background=color.hex;
-      node.append(swatch);
-    }
-    return node;
+  const browser = createPaletteBrowser({
+    ordered, catalogue:db.palettes, query, select, current:()=>palette, updateLink
+  });
+  if (browser.initialPalette && browser.initialPalette!==palette) {
+    palette=browser.initialPalette;
+    turn=0;
   }
-  function rail() {
-    const buttons = choices.map(p=>{
-      const control=button('',p.id+' · '+p.colors.map(c=>c.name).join(', '),()=>select(p));
-      control.dataset.id=p.id;
-      control.setAttribute('aria-pressed','false');
-      control.append(band(p.colors),p.id+' · '+p.theme);
-      return control;
-    });
-    $('swatches').replaceChildren(...buttons);
-    if (!buttons.length) $('swatches').textContent='No matching palettes';
-    $('previous').disabled=$('nextPalette').disabled=buttons.length<2;
-  }
-  function search() {
-    const value=$('query').value.trim().toLowerCase();
-    const hex=/^#?[\da-f]{6}$/i.test(value);
-    choices=hex ? StillHours.nearest(db.palettes,value) :
-      ordered.filter(p=>[p.id,p.theme,p.month,...p.colors.map(c=>c.name)].join(' ').toLowerCase().includes(value));
-    if(hex) $('match').value='#'+value.replace('#','');
-    rail();
-    if(value && choices.length)select(choices[0]);
-    else highlight();
-  }
-  function highlight() {
-    if(activeSwatch) {
-      activeSwatch.setAttribute('aria-pressed','false');
-      activeSwatch.firstChild.replaceWith(band(palettes.get(activeSwatch.dataset.id).colors));
-    }
-    const strip=$('swatches');
-    activeSwatch=strip.querySelector('[data-id="'+palette.id+'"]');
-    if(!activeSwatch) return;
-    activeSwatch.setAttribute('aria-pressed','true');
-    activeSwatch.firstChild.replaceWith(band(state().inks));
-    const left=activeSwatch.getBoundingClientRect().left-strip.getBoundingClientRect().left;
-    if(left<1 || left+activeSwatch.offsetWidth>strip.clientWidth-1) {
-      strip.scrollLeft+=left+(activeSwatch.offsetWidth-strip.clientWidth)/2;
-    }
-  }
-  function move(direction) {
-    if (!choices.length) return;
-    const index=choices.indexOf(palette);
-    select(choices[(index+direction+choices.length)%choices.length]);
-  }
-  $('query').oninput=search;
-  $('query').onkeydown=event=>{
-    if (event.key==='ArrowDown'||event.key==='ArrowUp') {
-      event.preventDefault();
-      move(event.key==='ArrowDown'?1:-1);
-    }
-  };
-  let matchFrame;
-  $('match').oninput=()=>{
-    $('query').value=$('match').value;
-    cancelAnimationFrame(matchFrame);
-    matchFrame=requestAnimationFrame(search);
-  };
-  $('previous').onclick=()=>move(-1);
-  $('nextPalette').onclick=()=>move(1);
   $('rotate').onclick=()=>{turn=(turn+1)%palette.colors.length;paint()};
   $('reset').onclick=()=>{
-    $('query').value='';
-    choices=ordered;
-    rail();
+    browser.clear();
     select(palettes.get(resetID));
   };
   $('share').onclick=()=>copy(location.href);
@@ -286,7 +223,7 @@ async function build() {
     const version=++generation;
     const snapshot=state();
     updateLink();
-    highlight();
+    browser.highlight(snapshot.inks);
     $('summary').textContent=palette.id+' · '+palette.theme+'   /   Color order '+(turn+1)+' of '+palette.colors.length;
     $('roles').replaceChildren(...snapshot.inks.map((c,i)=>{
       const chip=button(c.hex,(['Atmosphere','Shade','Light','Accent'][i]||'Tone '+(i+1))+' · '+c.name+' · Copy '+c.hex,()=>copy(c.hex));
@@ -368,7 +305,6 @@ async function build() {
     } catch { notice('Could not build this kit. Please retry.'); }
     finally {packing=false;control.disabled=!selected.size;control.textContent='Get web kit ↓';}
   };
-  rail();
   refresh();
 }
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
