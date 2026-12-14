@@ -1,0 +1,10 @@
+{
+  "name": "still-hours-catalogue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "render": "node tools/layers.mjs"
+  },
+  "devDependencies": { "sharp": "0.35.6" }
+}

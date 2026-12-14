@@ -24,7 +24,7 @@ async function build() {
   })));
   const items=[...backgrounds,...db.studies];
   const files=new Map(items.map(w=>[w.file,w]));
-  const featured=[db.studies[6],db.studies[2],db.studies[4],db.studies[11],db.studies[8]];
+  const featured=[6,2,4,11,8,13].map(i=>db.studies[i]);
   let active=featured[0],preview,selected,group='All',visible=24;
   const settings={files:[],interval:8000,veil:15};
   try{Object.assign(settings,JSON.parse(localStorage.getItem('still-hours-v1')||'{}'))}catch{}

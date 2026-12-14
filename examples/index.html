@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Still Hours · Three tides</title>
+<style>
+body { margin:0; background:#22323c; color:#fff; font:16px system-ui }
+#backdrop { position:fixed; inset:0; pointer-events:none }
+main { position:relative; display:grid; justify-items:center; align-content:center; min-height:100svh }
+h1 { font:normal clamp(3rem,9vw,8rem) Georgia,serif; margin:0 0 24px }
+button { font:inherit; border-radius:22px; border:1px solid #ffffff80; color:white; background:#16262685; padding:10px 18px }
+</style>
+<div id="backdrop" aria-hidden="true"></div>
+<main>
+  <h1>Three tides</h1>
+  <div>
+    <button id="previous">Previous</button>
+    <button id="pause">Pause</button>
+    <button id="next">Next</button>
+  </div>
+</main>
+<script src="../docs/still-hours/engine.js"></script>
+<script>
+  const player = StillHours.mount(document.querySelector('#backdrop'), {
+    files: ['images/D105-low-water.webp','images/D105-half-tide.webp','images/D105-high-water.webp'],
+    interval: 8000,
+    fade: 1500,
+    veil: .53
+  });
+  const toggle = document.querySelector('#pause');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncMotion() { toggle.hidden = reduced.matches; }
+  syncMotion();
+  reduced.addEventListener('change', syncMotion);
+  document.querySelector('#previous').onclick = player.previous;
+  document.querySelector('#next').onclick = player.next;
+  toggle.onclick = () => {
+    const pause = toggle.textContent === 'Pause';
+    if (pause) player.pause();
+    else player.resume();
+    toggle.textContent = pause ? 'Resume' : 'Pause';
+  };
+</script>
+</html>

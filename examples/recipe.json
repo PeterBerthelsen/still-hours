@@ -1,0 +1,9 @@
+{
+  "id": "fog-wash",
+  "collection": "Coastal light",
+  "title": "Fog wash",
+  "source": "../docs/still-hours/studies/07-headland-d105.webp",
+  "blur": 10,
+  "contrast": 0.62,
+  "layers": []
+}
