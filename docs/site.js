@@ -24,6 +24,31 @@ async function build() {
   })));
   const items=[...backgrounds,...db.studies];
   const files=new Map(items.map(w=>[w.file,w]));
+  const compared=new Set();
+  function syncComparison() {
+    for (const link of document.querySelectorAll('[data-comparison]')) link.href=Comparison.link(compared);
+    for (const badge of document.querySelectorAll('[data-count]')) badge.textContent=compared.size || '';
+    for (const control of document.querySelectorAll('[data-compare-file]')) {
+      const checked=compared.has(control.dataset.compareFile);
+      control.setAttribute('aria-pressed',checked);
+      control.textContent=checked?'✓ Selected':'Compare';
+    }
+    $('tray').hidden=!compared.size;
+  }
+  function restoreComparison() {
+    compared.clear();
+    for(const path of Comparison.read()) if(files.has(path)) compared.add(path);
+    syncComparison();
+  }
+  function compareFile(file) {
+    if (compared.has(file)) compared.delete(file);
+    else compared.add(file);
+    Comparison.save(compared);
+    syncComparison();
+  }
+  window.addEventListener('pageshow',restoreComparison);
+  window.addEventListener('storage',restoreComparison);
+  restoreComparison();
   const featured=[6,2,4,11,8,13].map(i=>db.studies[i]);
   let active=featured[0],preview,selected,group='All',visible=24;
   const settings={files:[],interval:8000,veil:15};
@@ -85,6 +110,9 @@ async function build() {
       chip.prepend(swatch);chip.title=c.name;
       $('chips').append(chip);
     }
+    $('pickCompare').dataset.compareFile=w.file;
+    $('pickCompare').onclick=()=>compareFile(w.file);
+    syncComparison();
     $('toggle').onclick=()=>toggle(w.file);
     $('kitOne').onclick=()=>download([w.file],$('kitOne'));
     save();
@@ -130,8 +158,13 @@ async function build() {
       const caption=document.createElement('small');caption.textContent=w.collection+'  ·  '+w.id;
       open.append(img,line,caption);
       const add=button('+',()=>toggle(w.file));add.className='add';add.dataset.queue=w.file;
-      article.append(open,add);$('grid').append(article);
+      const compare=button('Compare',()=>compareFile(w.file));
+      compare.dataset.compareFile=w.file;
+      compare.className='compare-tile';
+      compare.setAttribute('aria-label','Compare '+w.title+' '+w.id);
+      article.append(open,add,compare);$('grid').append(article);
     }
+    syncComparison();
     visible+=24;
     $('more').hidden=visible>=matches.length;
     save();

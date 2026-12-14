@@ -107,3 +107,14 @@ cwebp -q 76 -m 4 Tides/C001-low-water.jpg -o C001-low-water.webp
 ```
 
 Replace the one-line inputs with the complete tables for a full run. Sky, Land and Form go to art/. The remaining six images go to Tides and Courts. Compare representative output to the checked-in WebPs. Compiler math and encoder versions may introduce small differences.
+
+## 9. Maintain live color comparison
+
+The browser worker uses the same two C++ renderers as the offline tools. The comparison keeps the source seed and original night, water and woodland flags. The active palette supplies an ordered array of two to nine colors. The compiled module is checked in, so visitors need no compiler. After editing either renderer, rebuild from the repository root with Zig 0.13.0 and run the parity test.
+
+```sh
+sh tools/render/build-compare.sh
+node tests/compare.mjs
+```
+
+If Zig is outside PATH, set ZIG to its executable. Keep the mode order in docs/compare.js aligned with tools/render/compare.cpp. The worker uses a single reusable RGB buffer per page. Keep its width cap and row storage consistent. New image-only scenes and standalone studies use the tonal fallback until a dedicated procedural mode exists. Verify the changed artwork in both the comparison and an extracted web kit.

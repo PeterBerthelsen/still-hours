@@ -40,7 +40,7 @@
     if(!res.ok)throw Error('Could not read '+path);
     return new Uint8Array(await res.arrayBuffer());
   }
-  window.StillHoursKit=async(files,{interval,veil})=>{
+  window.StillHoursKit=async(files,{interval,veil},assets=new Map())=>{
     const options=JSON.stringify({files,interval,veil:veil/100},null,2);
     const entries=[
       ['index.html',encode('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Still Hours</title><div id="backdrop" style="position:fixed;inset:0;pointer-events:none" aria-hidden="true"></div><script src="still-hours/engine.js"><\/script><script src="still-hours/start.js"><\/script></html>')],
@@ -48,7 +48,7 @@
       ['still-hours/playlist.json',encode(options)],
     ];
     for(const path of ['engine.js','AGENTS.md','THIRD_PARTY_NOTICES.txt',...files]){
-      entries.push(['still-hours/'+path,await read(path)]);
+      entries.push(['still-hours/'+path,assets.get(path) ?? await read(path)]);
     }
     const url=URL.createObjectURL(zip(entries));
     const link=document.createElement('a');

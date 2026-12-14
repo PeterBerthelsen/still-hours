@@ -14,6 +14,12 @@ Sanzo Wada’s *A Dictionary of Color Combinations* pairs colors that can be sur
 
 The catalogue covers **581 combinations across two volumes**, with 178 distinct digital swatches. Enter a brand HEX color and the catalogue ranks palettes by the closest swatch in OKLab. One matched palette gives you nine different backgrounds. This makes it possible to find a starting point for nearly any color scheme. Screen swatches approximate print, and the artwork blends them with light and shade. [Read the data notes](guides/sources.md).
 
+### Compare the same compositions in different colors
+
+[Open Compare](https://peterberthelsen.github.io/still-hours/compare.html) with the three example scenes, or choose **Compare** on individual catalogue images. Choose a Wada palette, match a HEX value or use the arrows to browse. **Rotate** moves each swatch into the next role across all selected images. A three-color palette returns to its starting order after three clicks. **Copy link** saves the selection, palette and color order in a URL. **Get web kit** packages those exact variations for playback.
+
+The nine procedural scenes keep their original composition and lighting geometry while the browser redraws the color roles. Standalone studies use a tonal mapping of their existing artwork. Downloads use the original dimensions. The browser preview uses smaller frames for speed.
+
 ### Designed for rotation
 
 The center stays open for copy, controls and scrolling content. Changes in light and composition happen mainly at the edges. For a quieter sequence, keep the palette fixed and move through three stages of the tide. For a color-led sequence, keep the composition fixed and switch palettes.

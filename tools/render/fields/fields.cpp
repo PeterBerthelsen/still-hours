@@ -1,15 +1,13 @@
 // Still Hours | continuous fields for three tides and three light studies.
 #include "pigment.h"
-const string names[]={"low-water","half-tide","high-water","first-light","long-shadow","blue-hour"};
 float glow(float t){ return 1.f/(1.f+t*t*(1.f+.55f*t*t)); }
 V soften(V v,float t){return mix(v,V{L(v),L(v),L(v)},t);}
 struct Palette {
- string id;
  unsigned seed;
- vector<V> colors;
+ Inks colors;
  float r(int i) const {return rnd(seed+31939u*i);}
  V ink(int i) const {return colors[i%colors.size()];}
- void paint(int mode,int width) const {
+ void paint(int mode,int width,unsigned char* image) const {
   int height=width*5/8;
   bool tide=mode<3;
   int hour=mode%3;
@@ -18,7 +16,7 @@ struct Palette {
   V sky=ink(0), shadow=ink(1),sand=colors.size()>2?ink(2):(L(sky)>L(shadow)?sky:shadow);
   V accent=colors.size()>3?ink(3):sand;
   V trace=accent;
-  for(size_t m=4;m<colors.size();++m)trace=mix(trace,ink(m),1.f/(m-2));
+  for(unsigned m=4;m<colors.size();++m)trace=mix(trace,ink(m),1.f/(m-2));
   V paper={249,244,234},slate={32,33,47};
   V water=soften(mix(sky,shadow,.16f),.23f);
   V warm=soften(mix(sand,trace,.18f),.20f);
@@ -39,8 +37,13 @@ struct Palette {
   float slant=.012f+.035f*r(20), stepH=.063f+.020f*r(21);
   float beam=.36f+.39f*r(24),phase=.04f+.12f*r(28);
   int nx=width/2,ny=height/2;
-  vector<unsigned char> image(width*height*3);
+#ifdef __wasm__
+  static V scanlines[2][1281];
+  V* prev=scanlines[0];
+  V* row=scanlines[1];
+#else
   vector<V> prev(nx+1),row(nx+1);
+#endif
   for(int j=0;j<=ny;j++){
    float y=float(j)/ny;
    float t=sat((y-start)/(1.06f-start));
@@ -169,12 +172,18 @@ struct Palette {
      }
     }
    }
+#ifdef __wasm__
+   V* tmp=prev;
+   prev=row;
+   row=tmp;
+#else
    swap(prev,row);
+#endif
   }
-  string path=(tide?"Tides/":"Courts/")+id+"-"+names[mode]+".jpg";
-  jpeg(path,image.data(),width,height,91);
  }
 };
+#ifndef __wasm__
+const string names[]={"low-water","half-tide","high-water","first-light","long-shadow","blue-hour"};
 int main(int argc,char**argv){
  if(argc!=4)return 2;
  int shard=atoi(argv[1]),workers=atoi(argv[2]),width=atoi(argv[3]);
@@ -184,10 +193,17 @@ int main(int argc,char**argv){
  while(getline(cin,line)){
   if(idx++%workers!=shard)continue;
   istringstream input(line);Palette p;int flags;
-  input>>p.id>>p.seed>>flags>>flags>>flags;
-  string hex;
-  while(input>>hex){long v=strtol(hex.c_str(),nullptr,16);p.colors.push_back(V{float(v>>16),float((v>>8)&255),float(v&255)});}
+  string id;input>>id>>p.seed>>flags>>flags>>flags;
+  string hex;vector<V> colors;
+  while(input>>hex){long v=strtol(hex.c_str(),nullptr,16);colors.push_back(V{float(v>>16),float((v>>8)&255),float(v&255)});}
+  p.colors={colors.data(),unsigned(colors.size())};
   if(p.colors.size()<2)return 3;
-  for(int mode=0;mode<6;mode++)p.paint(mode,width);
+  vector<unsigned char> pixels(width*(width*5/8)*3);
+  for(int mode=0;mode<6;mode++){
+   p.paint(mode,width,pixels.data());
+   string path=(mode<3?"Tides/":"Courts/")+id+"-"+names[mode]+".jpg";
+   jpeg(path,pixels.data(),width,width*5/8,91);
+  }
  }
 }
+#endif

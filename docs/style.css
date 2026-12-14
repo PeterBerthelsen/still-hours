@@ -102,3 +102,11 @@ dialog{padding:15px}dialog h2{font-size:28px}dialog .line{gap:9px}
 #toggle{margin-right:0}#toggle,#kitOne,#suggest,dialog .primary{padding:9px 12px;font-size:13px}
 #guide{padding:24px}footer{font-size:12px}
 }
+.compare-link{margin-left:auto;font-weight:500}
+.compare-link span:empty{display:none}
+.compare-tile{position:absolute;bottom:0;right:0;font-size:13px;color:#465c50;min-height:26px;padding-left:6px}
+.compare-tile[aria-pressed=true]{font-weight:600}
+.art small{display:block;padding-right:84px;min-height:24px}
+#tray{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);box-shadow:0 3px 20px #101b2040;z-index:3}
+@media(max-width:620px){header nav.line{gap:12px;font-size:12px}.main-title{flex-wrap:wrap}.main-title h2{font-size:32px}.compare-link{font-size:14px}#rotation{padding:8px 10px;gap:5px}}
+@media(max-width:375px){header nav.line .logo img{width:30px}.main-title h2{width:100%}}

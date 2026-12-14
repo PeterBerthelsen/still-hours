@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare backgrounds — Still Hours</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="compare.css">
+<script defer src="still-hours/engine.js"></script>
+<script defer src="selection.js"></script>
+<script defer src="kit.js"></script>
+<script defer src="compare.js"></script>
+</head>
+<body>
+<main>
+  <nav class="line">
+    <a class="wordmark" href="./"><img src="assets/mark.svg" alt="">Still <i>Hours</i></a>
+    <a href="./#catalogue">← Catalogue</a>
+    <button id="share">Copy link</button>
+  </nav>
+  <div class="line heading">
+    <h1>Compare <i>scenes</i></h1>
+    <button id="edit" class="pill">Choose scenes</button>
+    <button id="export" class="primary">Get web kit ↓</button>
+  </div>
+  <section id="picker" aria-label="Palette controls">
+    <div class="line choices">
+      <label class="pick"><input type="color" id="match" value="#729493" aria-label="Match a color">Match</label>
+      <input id="query" type="search" placeholder="Color, HEX or ID" aria-label="Search palettes">
+      <button id="reset">Reset</button>
+      <button id="rotate" class="primary" title="Cycle the roles of the current colors"><span aria-hidden="true">↻</span> Rotate</button>
+    </div>
+    <div class="line rail">
+      <button id="previous" aria-label="Previous palette">←</button>
+      <div id="swatches" aria-label="Wada palettes"></div>
+      <button id="nextPalette" aria-label="Next palette">→</button>
+    </div>
+    <div class="line active">
+      <span id="summary" aria-live="polite">Loading palettes…</span>
+      <div id="roles"></div>
+    </div>
+  </section>
+  <div id="scenes" aria-label="Selected backgrounds"></div>
+  <p id="empty" hidden>Choose scenes to compare them in one palette.</p>
+</main>
+<dialog id="chooser">
+  <div class="line"><h2>Choose scenes</h2><button class="close" aria-label="Close">×</button></div>
+  <div id="options"></div>
+  <div class="line confirm"><button id="clear">Clear selection</button><button id="done" class="primary">Done</button></div>
+</dialog>
+<dialog id="zoom">
+  <div class="line"><h2 id="name"></h2><button class="close" aria-label="Close">×</button></div>
+  <div id="enlarged"></div>
+  <div class="line"><span id="caption"></span><button class="primary" id="save">Download image ↓</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>

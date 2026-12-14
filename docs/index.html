@@ -10,13 +10,14 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="still-hours/engine.js"></script>
 <script defer src="kit.js"></script>
+<script defer src="selection.js"></script>
 <script defer src="site.js"></script>
 </head>
 <body>
 <header>
 <div id="hero" aria-hidden="true"></div>
 <nav class="line"><a class="logo" href="./" aria-label="Still Hours home"><img src="assets/mark.svg" width="49" alt=""></a>
-<a href="#catalogue">Catalogue</a><button data-open="guide">How to use</button>
+<a href="#catalogue">Catalogue</a><a data-comparison href="compare.html">Compare</a><button data-open="guide">How to use</button>
 <a href="https://github.com/PeterBerthelsen/still-hours">GitHub ↗</a></nav>
 <div class="intro"><h1>Still <i>Hours</i></h1>
 <p>Dynamic backgrounds in 581 Sanzo Wada color combinations.</p></div>
@@ -24,7 +25,7 @@
 <div class="controls"><button id="prev" aria-label="Previous background">←</button><button id="pause" aria-label="Pause backgrounds">Ⅱ</button><button id="next" aria-label="Next background">→</button></div></div>
 </header>
 <main id="catalogue">
-<div class="line main-title"><h2>Catalogue</h2><button id="rotation" class="primary"><span aria-hidden="true">▷</span> Rotation <output id="num">0</output></button></div>
+<div class="line main-title"><h2>Catalogue</h2><a data-comparison class="compare-link" href="compare.html">Compare <span data-count></span></a><button id="rotation" class="primary"><span aria-hidden="true">▷</span> Rotation <output id="num">0</output></button></div>
 <div class="line search">
 <label class="pick"><input type="color" id="hex" value="#729493"><span>Match a color</span></label>
 <input id="search" type="search" placeholder="Palette ID, color name or #HEX" aria-label="Search by color or palette">
@@ -34,12 +35,14 @@
 <p id="status" role="status">Loading backgrounds…</p>
 <div id="grid"></div><button id="more" hidden>Show more</button>
 </main>
+<a data-comparison id="tray" class="primary" href="compare.html" hidden>Compare <span data-count></span> →</a>
 <footer class="line"><a href="#">Still Hours ↑</a><button data-open="guide">About the palettes</button><a href="https://github.com/PeterBerthelsen/still-hours/blob/main/AGENTS.md">Agent guide ↗</a></footer>
 <dialog id="detail"><div class="line"><h2 id="title"></h2><button data-close aria-label="Close">×</button></div>
 <img id="large" alt=""><div class="line wrap"><p id="info"></p><div id="chips"></div></div>
-<div class="line wrap"><button id="toggle"></button><button id="kitOne">Get web kit</button><a id="download" class="primary" download>Download WebP ↓</a></div></dialog>
+<div class="line wrap"><button id="pickCompare">Compare</button><button id="toggle"></button><button id="kitOne">Get web kit</button><a id="download" class="primary" download>Download WebP ↓</a></div></dialog>
 <dialog id="guide"><div class="line"><h2>How to use</h2><button data-close aria-label="Close">×</button></div>
 <h3>Start with your colors</h3><p>Enter a six-digit HEX value or use the color picker. Each palette is ranked by its nearest swatch in OKLab. Select a background to copy a swatch or download the artwork.</p>
+<h3>Compare colors</h3><p>Select Compare on the images you like, then open Compare to see them together. Choose a palette or press Rotate to swap its colors across every selected scene.</p>
 <h3>Build a rotation</h3><p>Use + to collect images. Open Rotation to try a reading overlay, adjust the timing and download your web kit. Each kit includes the selected files, a working HTML page and integration instructions.</p>
 <h3>Bring it into a project</h3><p>Unzip the kit and open index.html. Copy the still-hours folder into your project and mount it behind your content. The engine follows reduced-motion preferences. See the <a href="https://github.com/PeterBerthelsen/still-hours#integration">developer guide ↗</a> for the API.</p>
 <h3>About the catalogue</h3><p>The two volumes of Sanzo Wada’s <i>A Dictionary of Color Combinations</i> inform these 581 palettes. Nine procedural compositions per palette combine the source hues with light and shade. The 14 standalone studies explore softer treatments. Asterisks mark estimated screen colors.</p><a href="https://github.com/PeterBerthelsen/still-hours/blob/main/guides/sources.md">Sources and credits ↗</a></dialog>
